@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>王帅_中文简历_算法工程师_答疑老师方向_v3</title>
+  <style>
+    :root {
+      --text: #1f2937;
+      --muted: #5b6472;
+      --line: #d7dde5;
+      --accent: #0f4c81;
+      --bg: #f3f6fa;
+      --card: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, #dce9f7 0, transparent 28%),
+        linear-gradient(180deg, #eef3f9 0%, #f8fafc 100%);
+      line-height: 1.65;
+      font-size: 14px;
+    }
+    .page {
+      max-width: 920px;
+      margin: 28px auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 34px 42px 40px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.08);
+    }
+    h1 {
+      margin: 0;
+      font-size: 30px;
+      color: #12395c;
+      letter-spacing: 1px;
+    }
+    .subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .contact {
+      margin-top: 10px;
+      color: var(--muted);
+    }
+    h2 {
+      margin: 28px 0 12px;
+      font-size: 18px;
+      color: var(--accent);
+      border-bottom: 2px solid #d8e6f4;
+      padding-bottom: 6px;
+    }
+    h3 {
+      margin: 18px 0 8px;
+      font-size: 16px;
+      color: #163a59;
+    }
+    p { margin: 8px 0; }
+    ul {
+      margin: 8px 0 0 18px;
+      padding: 0;
+    }
+    li { margin: 8px 0; }
+    .item-title {
+      font-weight: 600;
+      color: #163a59;
+    }
+    .two-col p {
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <h1>王帅</h1>
+    <div class="subtitle">Query理解｜地址解析｜大模型应用｜轨迹数据挖掘</div>
+    <div class="contact">邮箱：wangshuai201601@163.com ｜ 手机：173-0228-6151</div>
+
+    <h2>教育背景</h2>
+    <div class="two-col">
+      <p><strong>天津大学</strong>｜计算机技术｜硕士｜年级排名前10%｜研究方向：相关表达理解、视频去雨 ｜ 2019.09 - 2022.01</p>
+      <p><strong>燕山大学</strong>｜软件工程｜本科｜年级排名 2/231｜绩点 3.73 ｜ 2015.09 - 2019.06</p>
+    </div>
+
+    <h2>工作经历</h2>
+    <p><strong>Shopee-MAP</strong>｜算法工程师 ｜ 2022.03 - 至今</p>
+
+    <h2>项目经历</h2>
+
+    <h3>地址解析业务</h3>
+    <ul>
+      <li><span class="item-title">面向 Autofill 的行政区划识别优化：</span>基于 GeoBERT 构建地址行政区划识别模型，通过正余弦函数对经纬度进行位置编码，并与地址文本特征联合建模；结合地址坐标编码预测与行政区划预测任务，提升模型对地址层级关系、区域上下文和歧义地址的识别能力。对于包含行政区划的文本，识别准确率比线上提升 1%；对于信息缺失的短文本，识别准确率达到 90%。</li>
+      <li><span class="item-title">面向 NER 迭代的地址实体识别优化：</span>基于 Qwen3-4B 构建地址实体识别方案，采用 LoRA 进行参数微调，并结合 DPO 对字段级错误样本进行偏好优化：以人工真值作为正样本，以未识别或错误识别结果作为负样本，构造 chosen/rejected 数据进行训练。模型在 <code>place_name</code>、<code>street</code> 等多实体上的 F1 得分相比线上平均提升 1.2%，并应用于地址库离线刷新。</li>
+    </ul>
+
+    <h3>轨迹数据处理及 Agent 开发</h3>
+    <p>围绕外卖和物流多国家、多场景的配送轨迹数据，建设轨迹清洗、轨迹情报挖掘的能力，支撑骑手轨迹长度真值评估、路线规划优化和封闭区域道路发现。</p>
+    <ul>
+      <li><span class="item-title">轨迹清洗：</span>负责 ID、MY、TH 等多国家百万级配送轨迹的清洗方案建设，覆盖外卖和物流等不同场景；基于距离阈值、角度特征、停留点检测、折返识别与起终点停驻清洗等策略，识别并过滤原始 GPS 轨迹中的飘点、停驻点和折返点，输出更干净的轨迹数据和时间及长度真值。</li>
+      <li><span class="item-title">轨迹清洗 Auto Research：</span>利用 LLM 在给定输入样本、人工真值与评价指标的前提下自动搜索和迭代轨迹清洗策略；以 MAE 作为核心优化指标，在 MY 的 200 条标注数据上，自动化策略相较于 Baseline 将 MAE 降低 13m。</li>
+      <li><span class="item-title">内部路挖掘：</span>为解决配送路线末端路网缺失的问题，基于 RTree 计算轨迹点到周边路网的距离，定位内部路段的入口与结束位置，使用 VLM 进行内部路标定和评估，识别园区、小区、工业园等封闭区域内未收录道路，提升路径规划能力。</li>
+      <li><span class="item-title">内部路挖掘 Agent：</span>开发面向内部路分析的 Agent 流程，将轨迹预处理、候选路段筛选、路网图片生成、VLM 判定与结果整理自动串联，提升复杂 case 的分析效率与实验迭代速度。</li>
+    </ul>
+
+    <h3>Query处理</h3>
+    <p>Query 处理作为地址搜索服务的最初环节，其目标是通过提升用户输入文本的质量，使下游召回排序链路接收的输入更加准确，从而间接提升用户对推荐地址的点击率。</p>
+    <ul>
+      <li><span class="item-title">基于信噪通道模型的文本纠错：</span>通过词典匹配查找错误输入，基于编辑距离筛出候选集合，统计候选词的先验概率和转移概率，使用噪声信道模型计算其得分，实现对常见漏拼、错拼的Query修正。线上点击率提升0.58%。</li>
+      <li><span class="item-title">基于 Transformer 的文本纠错：</span>使用confusion matrix和编辑距离构建non-word/real-word训练样本；基于OpenNMT训练端到端文本纠错模型，显著提升 real-word error 处理能力；通过CTranslate和参数量化，模型推理速度提升69%。项目离线F1提升8.3%，线上点击率提升0.37%。</li>
+      <li><span class="item-title">地址摘要：</span>考虑到短查询和长地址的语义信息差距明显，基于OpenNMT训练地址Doc-to-Query模型，离线对数据库地址进行全量查询预测，在ES检索计算用户输入和预测输入的相似度得分，从而提升召回效果，线上点击率提升0.54%。</li>
+    </ul>
+
+    <h2>论文</h2>
+    <ul>
+      <li>MUTATT: Visual-Textual Mutual Guidance for Referring Expression Comprehension（ICME 2020，第一作者）</li>
+      <li>Rethinking Video Rain Streak Removal: A New Synthesis Model and A Deraining Network with Rain Motion（ECCV 2022，第一作者）</li>
+      <li>Multi-Domain Multi-Task Rehearsal for Lifelong Learning（AAAI 2021，第二作者）</li>
+    </ul>
+
+    <h2>个人技能</h2>
+    <ul>
+      <li><span class="item-title">编程与工程：</span>Python、SQL、Spark、Linux、Elasticsearch</li>
+      <li><span class="item-title">模型与框架：</span>PyTorch、Transformers、OpenNMT、PEFT、LoRA、QLoRA</li>
+      <li><span class="item-title">方向能力：</span>Query 理解、拼写纠错、Query Rewrite、Doc-to-Query、结构化抽取、多语言地址解析、轨迹清洗及挖掘</li>
+      <li><span class="item-title">大模型相关：</span>熟悉 SFT、LoRA/QLoRA、DPO 基本原理、结构化输出约束、推理加速、离线评测与线上实验分析</li>
+    </ul>
+  </main>
+</body>
+</html>
